@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hayatu Toyota Spare Parts — Lideta, Addis Ababa</title>
+
+  <!-- Fonts for English, Amharic & Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#14171A',
+            charcoalSoft: '#22262B',
+            toyotaRed: '#EB0A1E',
+            toyotaRedDark: '#C40818',
+            surface: '#F6F7F9',
+            whatsapp: '#1FA855',
+            telegram: '#0088CC'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Ethiopic"', '"Noto Sans Arabic"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', 'Noto Sans Arabic', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-charcoal antialiased selection:bg-toyotaRed selection:text-white overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. TOP SHOP INFO BAR (REAL DETAILS FROM LIDETA SHOP)
+  ===================================================================== -->
+  <div class="bg-charcoal text-gray-200 text-xs py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-toyotaRed"></i>
+          <span data-i18n="topLocation">Lideta, Addis Ababa</span>
+        </span>
+        <span class="hidden sm:inline text-gray-600">|</span>
+        <span class="inline-flex items-center gap-1.5">
+          <i class="fa-regular fa-clock text-toyotaRed"></i>
+          <span data-i18n="topHours">Mon – Sat: 9:00 AM – 6:00 PM (Sun Closed)</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+251911140939" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-toyotaRed transition-colors" dir="ltr">
+          <i class="fa-solid fa-phone text-toyotaRed"></i>
+          <span>0911 140 939</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. MAIN NAVIGATION BAR
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Shop Brand -->
+        <a href="#" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-toyotaRed text-white flex items-center justify-center font-extrabold text-lg tracking-tight">
+            HT
+          </div>
+          <div class="leading-tight">
+            <div class="text-base sm:text-lg font-extrabold tracking-tight text-charcoal">
+              HAYATU <span class="text-toyotaRed">TOYOTA</span>
+            </div>
+            <div data-i18n="brandSub" class="text-[11px] font-medium text-gray-500">
+              Spare Parts Shop • Lideta
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-gray-700">
+          <a href="#catalog" data-i18n="navCatalog" class="hover:text-toyotaRed transition-colors">Spare Parts</a>
+          <a href="#about-shop" data-i18n="navAbout" class="hover:text-toyotaRed transition-colors">About Shop</a>
+          <a href="#contact" data-i18n="navContact" class="hover:text-toyotaRed transition-colors">Visit &amp; Contact</a>
+        </nav>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden lg:flex flex-1 max-w-sm relative">
+          <i class="fa-solid fa-magnifying-glass absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input
+            type="text"
+            id="desktopSearchInput"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search part name, OEM number, or model..."
+            class="w-full ps-10 pe-9 py-2 bg-surface border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-charcoal focus:bg-white transition-colors"
+          />
+          <button
+            id="clearDesktopSearch"
+            onclick="clearSearch()"
+            class="hidden absolute end-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-charcoal p-1"
+            aria-label="Clear search"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Right Controls: Language Switcher (EN / አማ / عربي), Admin, Cart -->
+        <div class="flex items-center gap-2">
+          <!-- Clean 3-Language Switcher -->
+          <div class="inline-flex items-center rounded-lg border border-gray-300 bg-surface p-0.5 text-xs font-bold" role="group" aria-label="Language switcher">
+            <button onclick="setLanguage('en')" id="langBtn-en" class="px-2 py-1.5 rounded-md transition-colors bg-charcoal text-white">EN</button>
+            <button onclick="setLanguage('am')" id="langBtn-am" class="px-2 py-1.5 rounded-md transition-colors text-gray-700 hover:text-charcoal">አማ</button>
+            <button onclick="setLanguage('ar')" id="langBtn-ar" class="px-2 py-1.5 rounded-md transition-colors text-gray-700 hover:text-charcoal">عربي</button>
+          </div>
+
+          <!-- Owner Admin Button -->
+          <button
+            onclick="openAdminModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-charcoal hover:bg-charcoalSoft text-white text-xs sm:text-sm font-semibold transition-colors"
+            title="Shop Owner Panel"
+          >
+            <i class="fa-solid fa-plus text-toyotaRed"></i>
+            <span class="hidden sm:inline" data-i18n="adminBtn">Add Part</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            onclick="openCartDrawer()"
+            class="relative px-3 py-2 rounded-lg bg-surface hover:bg-gray-200 border border-gray-300 text-charcoal transition-colors flex items-center gap-2"
+            aria-label="Open cart"
+          >
+            <i class="fa-solid fa-cart-shopping text-sm sm:text-base"></i>
+            <span class="hidden md:inline text-sm font-semibold" data-i18n="cartBtn">Cart</span>
+            <span
+              id="cartCountBadge"
+              class="absolute -top-1.5 -end-1.5 min-w-[20px] h-5 px-1 rounded-full bg-toyotaRed text-white text-[11px] font-bold flex items-center justify-center"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="lg:hidden pb-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input
+            type="text"
+            id="mobileSearchInput"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search part name, OEM number, or model..."
+            class="w-full ps-10 pe-9 py-2 bg-surface border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-charcoal focus:bg-white"
+          />
+          <button
+            id="clearMobileSearch"
+            onclick="clearSearch()"
+            class="hidden absolute end-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-charcoal p-1"
+            aria-label="Clear search"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. CLEAN SHOWROOM HERO (SHOP-FIRST, REAL VEHICLE PHOTO, ZERO AI FLUFF)
+  ===================================================================== -->
+  <section class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Shop Announcement Text -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-toyotaRed">
+            <span class="w-6 h-0.5 bg-toyotaRed"></span>
+            <span data-i18n="heroKicker">Toyota Spare Parts Shop — Lideta, Addis Ababa</span>
+          </div>
+
+          <h1 data-i18n="heroHeadline" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-charcoal tracking-tight leading-[1.18]">
+            Hayatu Toyota Spare Parts
+          </h1>
+
+          <p data-i18n="heroSubheadline" class="text-gray-600 text-base sm:text-lg leading-relaxed">
+            For any kind of Toyota spare part, visit our shop in Lideta or contact us directly. We keep ready stock for Hilux, Land Cruiser, Prado, Corolla, Vitz, HiAce, and RAV4.
+          </p>
+
+          <!-- Practical Shop Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs sm:text-sm">
+            <div class="p-3 rounded-lg bg-surface border border-gray-200">
+              <div class="font-bold text-charcoal" data-i18n="fact1Title">Shop Location</div>
+              <div class="text-gray-600 mt-0.5" data-i18n="fact1Val">Lideta, Addis Ababa</div>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-gray-200">
+              <div class="font-bold text-charcoal" data-i18n="fact2Title">Open Hours</div>
+              <div class="text-gray-600 mt-0.5" data-i18n="fact2Val">Mon–Sat, 9 AM – 6 PM</div>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-gray-200">
+              <div class="font-bold text-charcoal" data-i18n="fact3Title">Direct Line</div>
+              <div class="text-gray-600 mt-0.5 font-semibold" dir="ltr">0911 140 939</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#catalog"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-toyotaRed hover:bg-toyotaRedDark text-white font-bold text-sm transition-colors w-full sm:w-auto"
+            >
+              <span data-i18n="ctaBrowse">Browse Spare Parts</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+
+            <a
+              href="https://wa.me/251911140939?text=Hello%20Hayatu%20Toyota%20Spare%20Parts%2C%20I%20would%20like%20to%20inquire%20about%20a%20Toyota%20spare%20part."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-whatsapp hover:bg-green-700 text-white font-bold text-sm transition-colors w-full sm:w-auto"
+            >
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span data-i18n="ctaWhatsapp">WhatsApp</span>
+            </a>
+
+            <a
+              href="tel:+251911140939"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-charcoal hover:bg-charcoalSoft text-white font-bold text-sm transition-colors w-full sm:w-auto"
+            >
+              <i class="fa-solid fa-phone text-xs text-toyotaRed"></i>
+              <span dir="ltr">0911 140 939</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Real Toyota Vehicle Photo Frame -->
+        <div class="lg:col-span-6">
+          <div class="rounded-xl overflow-hidden border border-gray-200 bg-surface">
+            <div class="aspect-[16/10] w-full bg-gray-100 relative overflow-hidden">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Land_Cruiser.jpg?width=960"
+                alt="Toyota Land Cruiser spare parts specialist in Lideta, Addis Ababa"
+                class="w-full h-full object-cover"
+                loading="eager"
+              />
+            </div>
+            <div class="px-5 py-3.5 bg-charcoal text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span data-i18n="heroCaption" class="font-medium text-gray-200">
+                Genuine &amp; OEM parts for Toyota Hilux, Land Cruiser, Corolla, Vitz, HiAce &amp; RAV4
+              </span>
+              <span class="font-semibold text-gray-300" data-i18n="ownerNameTag">Hayatu Zeinu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. SPARE PARTS CATALOG (15 REALISTIC PRODUCTS WITH REAL PHOTOS)
+  ===================================================================== -->
+  <section id="catalog" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <span data-i18n="catalogKicker" class="text-xs font-bold uppercase tracking-wider text-toyotaRed">
+            In-Shop Spare Parts List
+          </span>
+          <h2 data-i18n="catalogHeading" class="text-2xl sm:text-3xl font-extrabold text-charcoal mt-1">
+            Available Toyota Spare Parts
+          </h2>
+          <p data-i18n="catalogSub" class="text-gray-600 text-sm sm:text-base mt-1">
+            Filter by Toyota model or part category, add items to your list, or contact our Lideta shop directly by Call, WhatsApp, or Telegram.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start md:self-auto">
+          <span id="productCountDisplay" class="text-xs sm:text-sm font-semibold text-gray-700 bg-white px-3.5 py-2 rounded-lg border border-gray-300">
+            Showing 15 parts
+          </span>
+          <button
+            onclick="openAdminModal()"
+            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-charcoal bg-white hover:bg-gray-100 border border-gray-300 px-3.5 py-2 rounded-lg transition-colors"
+          >
+            <i class="fa-solid fa-plus text-toyotaRed"></i>
+            <span data-i18n="ownerAddLink">Manage Parts</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Strip -->
+      <div class="bg-white rounded-xl border border-gray-200 p-4 mb-8 space-y-3.5">
+        <div>
+          <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2" data-i18n="filterModelLabel">
+            Toyota Model
+          </div>
+          <div id="modelFilterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+        <div class="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="categoryFilterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <button
+            id="resetFiltersBtn"
+            onclick="resetAllFilters()"
+            class="hidden shrink-0 text-xs font-bold text-toyotaRed hover:underline inline-flex items-center gap-1 self-start sm:self-center"
+          >
+            <i class="fa-solid fa-rotate-left"></i>
+            <span data-i18n="resetFilters">Reset Filters</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Empty Filter State -->
+      <div id="emptyState" class="hidden bg-white rounded-xl border border-gray-200 p-10 text-center max-w-lg mx-auto mt-6">
+        <h3 data-i18n="noResultsTitle" class="text-lg font-bold text-charcoal">No matching parts in this filter</h3>
+        <p data-i18n="noResultsDesc" class="text-sm text-gray-600 mt-1.5 mb-5">
+          Call our shop on 0911 140 939 to check our full shelf inventory, or send us your part details below.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="resetAllFilters()" class="px-4 py-2.5 rounded-lg bg-charcoal text-white text-sm font-semibold hover:bg-charcoalSoft transition-colors">
+            <span data-i18n="showAllParts">Show All Parts</span>
+          </button>
+          <a href="#part-inquiry" class="px-4 py-2.5 rounded-lg bg-toyotaRed text-white text-sm font-semibold hover:bg-toyotaRedDark transition-colors">
+            <span data-i18n="askShopBtn">Ask Our Shop</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. ABOUT OUR SHOP (BUSINESS ANNOUNCEMENT & TRUST)
+  ===================================================================== -->
+  <section id="about-shop" class="py-14 bg-white border-y border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <span data-i18n="aboutKicker" class="text-xs font-bold uppercase tracking-wider text-toyotaRed">
+            About Hayatu Toyota Spare Parts
+          </span>
+          <h2 data-i18n="aboutHeading" class="text-2xl sm:text-3xl font-extrabold text-charcoal leading-snug">
+            A Dedicated Toyota Spare Parts Shop in Lideta, Addis Ababa
+          </h2>
+          <p data-i18n="aboutP1" class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            Run by Hayatu Zeinu, our shop in Lideta serves individual Toyota drivers, garages, mechanics, and regional buyers across Ethiopia. Whether you need routine service filters and brake pads or major engine, suspension, and electrical replacements, we help you match the exact part number for your vehicle.
+          </p>
+          <p data-i18n="aboutP2" class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            We stock genuine Toyota parts alongside dependable OEM options sourced through trusted channels from the company, Dubai, China, and Japan. You can visit our shop in person Monday through Saturday, or reach us by phone, WhatsApp, or Telegram for quick confirmation.
+          </p>
+
+          <!-- Clean Key Facts List -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+            <div class="border-s-2 border-toyotaRed ps-3.5">
+              <div class="font-bold text-sm text-charcoal" data-i18n="why1Title">Exact Part Matching</div>
+              <p class="text-xs text-gray-600 mt-0.5" data-i18n="why1Desc">Verify fitment by OEM number or vehicle model before you buy.</p>
+            </div>
+            <div class="border-s-2 border-toyotaRed ps-3.5">
+              <div class="font-bold text-sm text-charcoal" data-i18n="why2Title">Walk-In &amp; Regional Dispatch</div>
+              <p class="text-xs text-gray-600 mt-0.5" data-i18n="why2Desc">Pick up directly at our Lideta shop or arrange delivery across Ethiopia.</p>
+            </div>
+            <div class="border-s-2 border-toyotaRed ps-3.5">
+              <div class="font-bold text-sm text-charcoal" data-i18n="why3Title">Genuine &amp; Quality OEM Options</div>
+              <p class="text-xs text-gray-600 mt-0.5" data-i18n="why3Desc">Clear information on origin and quality for every part on our shelves.</p>
+            </div>
+            <div class="border-s-2 border-toyotaRed ps-3.5">
+              <div class="font-bold text-sm text-charcoal" data-i18n="why4Title">Direct Owner Contact</div>
+              <p class="text-xs text-gray-600 mt-0.5" data-i18n="why4Desc">Speak directly with the shop on 0911 140 939 for honest pricing.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary, Calm Part Availability & Order Inquiry Form (Not Bolded/Hyped) -->
+        <div id="part-inquiry" class="lg:col-span-5">
+          <div class="bg-surface border border-gray-200 rounded-xl p-6">
+            <h3 data-i18n="inquiryTitle" class="text-lg font-bold text-charcoal">
+              Check Part Availability
+            </h3>
+            <p data-i18n="inquirySub" class="text-xs sm:text-sm text-gray-600 mt-1 mb-4 leading-relaxed">
+              Looking for a specific Toyota part? Send us your car model and part name. If an item is temporarily not on our shop shelf, we can also check our suppliers and arrange to bring it for you upon request.
+            </p>
+
+            <form id="vinRequestForm" class="space-y-3.5" onsubmit="return false;">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1" data-i18n="vinModelLabel">Toyota Model *</label>
+                  <input
+                    type="text"
+                    id="vinModel"
+                    placeholder="e.g., Hilux, Corolla, Vitz"
+                    class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1" data-i18n="vinYearLabel">Year *</label>
+                  <input
+                    type="text"
+                    id="vinYear"
+                    placeholder="e.g., 2019"
+                    class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1" data-i18n="vinNumberLabel">Chassis / VIN Number (Optional)</label>
+                <input
+                  type="text"
+                  id="vinChassis"
+                  placeholder="Optional chassis number for exact matching"
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm font-mono uppercase focus:outline-none focus:border-charcoal"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1" data-i18n="vinPartLabel">Part Needed *</label>
+                <textarea
+                  id="vinPartDesc"
+                  rows="2"
+                  placeholder="Write the part name or OEM number..."
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal resize-none"
+                  required
+                ></textarea>
+              </div>
+
+              <div id="vinErrorMsg" class="hidden text-xs font-semibold text-toyotaRed bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                Please enter the Toyota model, year, and part name.
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="submitVinRequest('whatsapp')"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-whatsapp hover:bg-green-700 text-white font-bold text-xs sm:text-sm transition-colors"
+                >
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span data-i18n="sendViaWhatsapp">Ask on WhatsApp</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="submitVinRequest('telegram')"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-telegram hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition-colors"
+                >
+                  <i class="fa-brands fa-telegram text-base"></i>
+                  <span data-i18n="sendViaTelegram">Ask on Telegram</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. VISIT OUR SHOP, HOURS, SOCIAL MEDIA & GOOGLE MAP
+  ===================================================================== -->
+  <section id="contact" class="py-14 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9">
+        <span data-i18n="contactKicker" class="text-xs font-bold uppercase tracking-wider text-toyotaRed">
+          Visit &amp; Contact
+        </span>
+        <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-extrabold text-charcoal mt-1">
+          Find Our Shop in Lideta, Addis Ababa
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: Contact Details, Exact Hours & Social Links -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Phone & Location Card -->
+            <div class="p-5 rounded-xl bg-white border border-gray-200 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-gray-500" data-i18n="directPhoneLabel">
+                Shop Contact
+              </div>
+              <div>
+                <a href="tel:+251911140939" class="text-xl font-extrabold text-charcoal hover:text-toyotaRed transition-colors" dir="ltr">
+                  0911 140 939
+                </a>
+                <div class="text-xs text-gray-500 mt-0.5" dir="ltr">+251 911 140 939 • Hayatu Zeinu</div>
+              </div>
+              <div class="pt-2 border-t border-gray-100 text-sm text-gray-700 flex items-start gap-2">
+                <i class="fa-solid fa-location-dot text-toyotaRed mt-1"></i>
+                <span data-i18n="addressLine">Lideta, Addis Ababa, Ethiopia</span>
+              </div>
+            </div>
+
+            <!-- Real Opening Hours Table -->
+            <div class="p-5 rounded-xl bg-white border border-gray-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5" data-i18n="hoursLabel">
+                Opening Hours
+              </div>
+              <dl class="space-y-1.5 text-sm">
+                <div class="flex justify-between">
+                  <dt class="text-gray-600" data-i18n="hoursMonSat">Monday – Saturday</dt>
+                  <dd class="font-semibold text-charcoal" dir="ltr">9:00 AM – 6:00 PM</dd>
+                </div>
+                <div class="flex justify-between pt-1.5 border-t border-gray-100">
+                  <dt class="text-gray-600" data-i18n="hoursSun">Sunday</dt>
+                  <dd class="font-semibold text-toyotaRed" data-i18n="closedLabel">Closed</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Social Media Links -->
+          <div class="p-5 rounded-xl bg-white border border-gray-200">
+            <h3 data-i18n="socialTitle" class="text-sm font-bold text-charcoal mb-3.5">
+              Connect With Hayatu Toyota Spare Parts
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <a href="https://wa.me/251911140939" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-lg bg-surface border border-gray-200 hover:border-charcoal transition-colors">
+                <i class="fa-brands fa-whatsapp text-whatsapp text-lg"></i>
+                <span class="text-sm font-semibold text-charcoal">WhatsApp</span>
+              </a>
+              <a href="https://t.me/+251911140939" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-lg bg-surface border border-gray-200 hover:border-charcoal transition-colors">
+                <i class="fa-brands fa-telegram text-telegram text-lg"></i>
+                <span class="text-sm font-semibold text-charcoal">Telegram</span>
+              </a>
+              <a href="https://www.tiktok.com/@hayatutoyotaparts" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-lg bg-surface border border-gray-200 hover:border-charcoal transition-colors">
+                <i class="fa-brands fa-tiktok text-charcoal text-lg"></i>
+                <span class="text-sm font-semibold text-charcoal">TikTok</span>
+              </a>
+              <a href="https://www.instagram.com/hayatutoyotaparts" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-lg bg-surface border border-gray-200 hover:border-charcoal transition-colors">
+                <i class="fa-brands fa-instagram text-pink-600 text-lg"></i>
+                <span class="text-sm font-semibold text-charcoal">Instagram</span>
+              </a>
+              <a href="https://www.facebook.com/hayatutoyotaparts" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-lg bg-surface border border-gray-200 hover:border-charcoal transition-colors">
+                <i class="fa-brands fa-facebook-f text-blue-600 text-lg"></i>
+                <span class="text-sm font-semibold text-charcoal">Facebook</span>
+              </a>
+              <a href="https://www.youtube.com/@hayatutoyotaparts" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-lg bg-surface border border-gray-200 hover:border-charcoal transition-colors">
+                <i class="fa-brands fa-youtube text-toyotaRed text-lg"></i>
+                <span class="text-sm font-semibold text-charcoal">YouTube</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Clean Embedded Google Map for Lideta, Addis Ababa -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl overflow-hidden border border-gray-200 bg-white h-full flex flex-col">
+            <div class="w-full h-60 bg-gray-100">
+              <iframe
+                title="Lideta, Addis Ababa Map"
+                src="https://www.google.com/maps?q=Lideta,Addis+Ababa,Ethiopia&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="text-base font-bold text-charcoal">Hayatu Toyota Spare Parts</h3>
+                <p class="text-xs text-gray-600 mt-1" data-i18n="mapDesc">
+                  Lideta, Addis Ababa • Open Mon – Sat (9:00 AM – 6:00 PM)
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Lideta+Addis+Ababa+Ethiopia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-charcoal hover:bg-charcoalSoft text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <i class="fa-solid fa-diamond-turn-right text-toyotaRed"></i>
+                  <span data-i18n="directionsBtn">Directions</span>
+                </a>
+                <a
+                  href="tel:+251911140939"
+                  class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface hover:bg-gray-200 text-charcoal border border-gray-300 text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <i class="fa-solid fa-phone text-toyotaRed"></i>
+                  <span data-i18n="callShopBtn">Call Shop</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER
+  ===================================================================== -->
+  <footer class="bg-charcoal text-gray-400 py-9 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <div class="text-white font-extrabold text-sm">HAYATU <span class="text-toyotaRed">TOYOTA</span> SPARE PARTS</div>
+        <div class="mt-0.5 text-gray-400">Lideta, Addis Ababa, Ethiopia • <span dir="ltr">0911 140 939</span></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-medium">
+        <a href="#catalog" data-i18n="navCatalog" class="hover:text-white transition-colors">Spare Parts</a>
+        <a href="#about-shop" data-i18n="navAbout" class="hover:text-white transition-colors">About Shop</a>
+        <a href="#contact" data-i18n="navContact" class="hover:text-white transition-colors">Visit &amp; Contact</a>
+        <button onclick="openAdminModal()" data-i18n="footerAdmin" class="text-toyotaRed hover:underline font-semibold">Owner Panel</button>
+      </div>
+      <div>&copy; <span id="currentYear"></span> Hayatu Toyota Spare Parts.</div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. COMPACT FLOATING CONTACT BAR (CALL, WHATSAPP, TELEGRAM)
+  ===================================================================== -->
+  <div class="fixed bottom-5 end-4 sm:end-6 z-30 flex flex-col gap-2">
+    <a href="https://t.me/+251911140939" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-11 h-11 rounded-full bg-telegram hover:bg-sky-700 text-white shadow-md flex items-center justify-center transition-colors" aria-label="Telegram">
+      <i class="fa-brands fa-telegram text-lg"></i>
+    </a>
+    <a href="https://wa.me/251911140939" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-11 h-11 rounded-full bg-whatsapp hover:bg-green-700 text-white shadow-md flex items-center justify-center transition-colors" aria-label="WhatsApp">
+      <i class="fa-brands fa-whatsapp text-xl"></i>
+    </a>
+    <a href="tel:+251911140939" title="Call 0911 140 939" class="w-11 h-11 rounded-full bg-toyotaRed hover:bg-toyotaRedDark text-white shadow-md flex items-center justify-center transition-colors" aria-label="Call 0911 140 939">
+      <i class="fa-solid fa-phone text-base"></i>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       9. SHOPPING CART DRAWER
+  ===================================================================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCartDrawer()" class="absolute inset-0 bg-charcoal/55"></div>
+    <div class="absolute end-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-gray-200 flex items-center justify-between bg-charcoal text-white">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-cart-shopping text-toyotaRed"></i>
+          <h3 data-i18n="cartDrawerTitle" class="text-base font-bold">Your Parts List</h3>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3 bg-surface"></div>
+
+      <div id="cartFooter" class="p-5 border-t border-gray-200 bg-white space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span data-i18n="subtotalLabel" class="text-sm font-semibold text-gray-600">Estimated Total</span>
+          <span id="cartSubtotal" class="text-lg font-extrabold text-charcoal" dir="ltr">0 ETB</span>
+        </div>
+        <div class="space-y-2">
+          <button onclick="checkoutViaWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-whatsapp hover:bg-green-700 text-white font-bold text-sm transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span data-i18n="checkoutWhatsapp">Order on WhatsApp</span>
+          </button>
+          <button onclick="checkoutViaTelegram()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-telegram hover:bg-sky-700 text-white font-bold text-sm transition-colors">
+            <i class="fa-brands fa-telegram text-base"></i>
+            <span data-i18n="checkoutTelegram">Order on Telegram</span>
+          </button>
+          <a href="tel:+251911140939" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-charcoal hover:bg-charcoalSoft text-white font-bold text-sm transition-colors">
+            <i class="fa-solid fa-phone text-toyotaRed"></i>
+            <span data-i18n="checkoutCall">Call 0911 140 939</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       10. SHOP OWNER ADMIN PANEL (ADD / EDIT / DELETE PARTS)
+  ===================================================================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeAdminModal()" class="fixed inset-0 bg-charcoal/65"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6">
+      <div class="relative w-full max-w-5xl bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-200 my-4">
+        <div class="bg-charcoal text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <h3 data-i18n="adminModalTitle" class="text-lg font-bold">Shop Owner Panel — Manage Spare Parts</h3>
+            <p data-i18n="adminModalSub" class="text-xs text-gray-300 mt-0.5">Add, edit, or delete products with photos directly from your phone or computer.</p>
+          </div>
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200 max-h-[82vh] overflow-y-auto">
+          <!-- Add / Edit Form -->
+          <div class="lg:col-span-5 p-5 bg-surface/60">
+            <div class="flex items-center justify-between mb-3.5">
+              <h4 id="adminFormTitle" class="text-sm font-bold text-charcoal">Add New Spare Part</h4>
+              <button id="cancelEditBtn" onclick="resetAdminForm()" class="hidden text-xs font-semibold text-gray-500 hover:text-charcoal underline">Cancel</button>
+            </div>
+
+            <form id="adminProductForm" onsubmit="handleAdminFormSubmit(event)" class="space-y-3">
+              <input type="hidden" id="editProductId" value="" />
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Part Name *</label>
+                <input type="text" id="prodName" required placeholder="e.g., Toyota Hilux Front Shock Absorber" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">OEM Part Number *</label>
+                  <input type="text" id="prodOem" required placeholder="e.g., 48510-0K120" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm font-mono uppercase focus:outline-none focus:border-charcoal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">Price (ETB) *</label>
+                  <input type="number" id="prodPrice" required min="1" placeholder="e.g., 9500" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">Toyota Model *</label>
+                  <select id="prodModel" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal">
+                    <option value="Hilux">Hilux</option>
+                    <option value="Land Cruiser">Land Cruiser</option>
+                    <option value="Corolla">Corolla</option>
+                    <option value="Vitz / Yaris">Vitz / Yaris</option>
+                    <option value="HiAce">HiAce</option>
+                    <option value="RAV4">RAV4</option>
+                    <option value="Hilux / Fortuner">Hilux / Fortuner</option>
+                    <option value="Corolla / Vitz">Corolla / Vitz</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">Category *</label>
+                  <select id="prodCategory" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal">
+                    <option value="Brakes">Brakes</option>
+                    <option value="Engine & Filters">Engine &amp; Filters</option>
+                    <option value="Suspension">Suspension</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Body & Lights">Body &amp; Lights</option>
+                    <option value="Transmission">Transmission</option>
+                    <option value="Cooling">Cooling</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">Grade / Source *</label>
+                  <select id="prodOrigin" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal">
+                    <option value="Toyota Genuine">Toyota Genuine</option>
+                    <option value="Japan OEM">Japan OEM</option>
+                    <option value="Dubai Stock">Dubai Stock</option>
+                    <option value="China OEM">China OEM</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">Availability *</label>
+                  <select id="prodStock" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:border-charcoal">
+                    <option value="In Stock">In Stock</option>
+                    <option value="On Request">On Request</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-white border border-gray-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-semibold text-gray-700">Part Photo (Upload or URL)</label>
+                  <button type="button" id="clearUploadedImageBtn" onclick="clearAdminImage()" class="hidden text-xs font-semibold text-toyotaRed hover:underline">Remove</button>
+                </div>
+                <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageFileUpload(event)" class="block w-full text-xs text-gray-500 file:me-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-charcoal file:text-white cursor-pointer" />
+                <input type="url" id="prodImageUrl" placeholder="Or paste image URL..." class="w-full px-2.5 py-1.5 rounded-md bg-surface border border-gray-300 text-xs focus:outline-none focus:border-charcoal" />
+                <div id="adminImagePreviewWrap" class="hidden pt-1">
+                  <img id="adminImagePreview" src="" alt="Preview" class="h-16 w-16 object-cover rounded-md border border-gray-200" />
+                </div>
+              </div>
+
+              <button type="submit" id="adminSubmitBtn" class="w-full py-2.5 rounded-lg bg-toyotaRed hover:bg-toyotaRedDark text-white font-bold text-sm transition-colors">
+                Save Part to Shop
+              </button>
+            </form>
+          </div>
+
+          <!-- Inventory List -->
+          <div class="lg:col-span-7 p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <h4 class="text-sm font-bold text-charcoal">Current Inventory (<span id="adminTotalCount">0</span>)</h4>
+              <button id="resetDemoDataBtn" type="button" onclick="handleResetDemoData()" class="px-3 py-1.5 rounded-md bg-surface hover:bg-gray-200 text-xs font-semibold text-gray-700 border border-gray-300">
+                Reset Sample Parts
+              </button>
+            </div>
+            <div id="adminProductList" class="space-y-2 overflow-y-auto max-h-[480px] pe-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 start-4 sm:start-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT
+  ===================================================================== -->
+  <script>
+    const SHOP_PHONE_INTL = '251911140939';
+    const STORAGE_PRODUCTS_KEY = 'hayatu_toyota_products_v2';
+    const STORAGE_CART_KEY = 'hayatu_toyota_cart_v2';
+
+    const TOYOTA_MODELS = [
+      'All Models',
+      'Hilux',
+      'Land Cruiser',
+      'Corolla',
+      'Vitz / Yaris',
+      'HiAce',
+      'RAV4'
+    ];
+
+    const PART_CATEGORIES = [
+      'All Categories',
+      'Brakes',
+      'Engine & Filters',
+      'Suspension',
+      'Electrical',
+      'Body & Lights',
+      'Transmission',
+      'Cooling'
+    ];
+
+    // 15 Realistic Toyota Spare Parts with Verified Real Photographs
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        name: 'Toyota Hilux Revo Front Brake Pad Set',
+        oem: '04465-0K360',
+        model: 'Hilux',
+        category: 'Brakes',
+        origin: 'Toyota Genuine',
+        price: 8500,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brake_pads.JPG?width=640'
+      },
+      {
+        id: 'prod-2',
+        name: 'Toyota Land Cruiser Prado Front Shock Absorber',
+        oem: '48510-69415',
+        model: 'Land Cruiser',
+        category: 'Suspension',
+        origin: 'Japan OEM',
+        price: 18500,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/NISSAN_FUGA_Y50_front_shock_absorber.jpg?width=640'
+      },
+      {
+        id: 'prod-3',
+        name: 'Toyota Corolla / Vitz Genuine Oil Filter',
+        oem: '90915-YZZF2',
+        model: 'Corolla / Vitz',
+        category: 'Engine & Filters',
+        origin: 'Toyota Genuine',
+        price: 1450,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Engine_oil_filter.JPG?width=640'
+      },
+      {
+        id: 'prod-4',
+        name: 'Toyota HiAce Timing Belt & Drive Kit',
+        oem: '13568-39016',
+        model: 'HiAce',
+        category: 'Engine & Filters',
+        origin: 'Dubai Stock',
+        price: 12000,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Timing_belt_drive_components.jpg?width=640'
+      },
+      {
+        id: 'prod-5',
+        name: 'Toyota Hilux / Fortuner Alternator 12V',
+        oem: '27060-0L022',
+        model: 'Hilux / Fortuner',
+        category: 'Electrical',
+        origin: 'Dubai Stock',
+        price: 24000,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Automotive_alternator.jpg?width=640'
+      },
+      {
+        id: 'prod-6',
+        name: 'Toyota Corolla / Vitz Headlight Assembly',
+        oem: '81110-02E60',
+        model: 'Corolla / Vitz',
+        category: 'Body & Lights',
+        origin: 'China OEM',
+        price: 16500,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/2014_Toyota_Corolla_LED_Headlight.jpg?width=640'
+      },
+      {
+        id: 'prod-7',
+        name: 'Toyota Corolla Iridium Spark Plug Set (4pcs)',
+        oem: '90919-01253',
+        model: 'Corolla',
+        category: 'Engine & Filters',
+        origin: 'Japan OEM',
+        price: 6200,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Spark_plug.jpg?width=640'
+      },
+      {
+        id: 'prod-8',
+        name: 'Toyota RAV4 Complete Clutch Disc & Kit',
+        oem: '31250-42030',
+        model: 'RAV4',
+        category: 'Transmission',
+        origin: 'Toyota Genuine',
+        price: 28500,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Clutch_disc.JPG?width=640'
+      },
+      {
+        id: 'prod-9',
+        name: 'Toyota Hilux / Prado Ventilated Brake Disc Rotor',
+        oem: '43512-0K060',
+        model: 'Hilux',
+        category: 'Brakes',
+        origin: 'Toyota Genuine',
+        price: 11200,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ventilated_Straight_Drilled_%26_Slotted_Brake_Rotor.jpg?width=640'
+      },
+      {
+        id: 'prod-10',
+        name: 'Toyota Vitz / Yaris Engine Air Filter (1KR-FE)',
+        oem: '17801-23030',
+        model: 'Vitz / Yaris',
+        category: 'Engine & Filters',
+        origin: 'Toyota Genuine',
+        price: 2100,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Air_filter_for_Toyota_1KR-FE.jpg?width=640'
+      },
+      {
+        id: 'prod-11',
+        name: 'Toyota Land Cruiser Aluminum Radiator',
+        oem: '16400-50380',
+        model: 'Land Cruiser',
+        category: 'Cooling',
+        origin: 'Dubai Stock',
+        price: 31000,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Automobile_radiator.jpg?width=640'
+      },
+      {
+        id: 'prod-12',
+        name: 'Toyota HiAce / Hilux Starter Motor 12V',
+        oem: '28100-0L070',
+        model: 'HiAce',
+        category: 'Electrical',
+        origin: 'Japan OEM',
+        price: 19500,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Starter_motor.JPG?width=640'
+      },
+      {
+        id: 'prod-13',
+        name: 'Toyota Vitz / Corolla Front Wheel Bearing',
+        oem: '90363-40066',
+        model: 'Vitz / Yaris',
+        category: 'Suspension',
+        origin: 'Japan OEM',
+        price: 5400,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ball_bearing.jpg?width=640'
+      },
+      {
+        id: 'prod-14',
+        name: 'Toyota Hilux / HiAce Engine Water Pump',
+        oem: '16100-09440',
+        model: 'Hilux',
+        category: 'Cooling',
+        origin: 'Toyota Genuine',
+        price: 13800,
+        stock: 'In Stock',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pompa_wody2.jpg?width=640'
+      },
+      {
+        id: 'prod-15',
+        name: 'Toyota Land Cruiser / Hilux Diesel Fuel Filter',
+        oem: '23390-0L070',
+        model: 'Land Cruiser',
+        category: 'Engine & Filters',
+        origin: 'Toyota Genuine',
+        price: 3600,
+        stock: 'On Request',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fuel_filter.jpg?width=640'
+      }
+    ];
+
+    // Full Trilingual Translations: English (en), Amharic (am), Arabic (ar)
+    const TRANSLATIONS = {
+      en: {
+        topLocation: 'Lideta, Addis Ababa',
+        topHours: 'Mon – Sat: 9:00 AM – 6:00 PM (Sun Closed)',
+        brandSub: 'Spare Parts Shop • Lideta',
+        navCatalog: 'Spare Parts',
+        navAbout: 'About Shop',
+        navContact: 'Visit & Contact',
+        searchPlaceholder: 'Search part name, OEM number, or model...',
+        adminBtn: 'Add Part',
+        cartBtn: 'Cart',
+        heroKicker: 'Toyota Spare Parts Shop — Lideta, Addis Ababa',
+        heroHeadline: 'Hayatu Toyota Spare Parts',
+        heroSubheadline: 'For any kind of Toyota spare part, visit our shop in Lideta or contact us directly. We keep ready stock for Hilux, Land Cruiser, Prado, Corolla, Vitz, HiAce, and RAV4.',
+        fact1Title: 'Shop Location',
+        fact1Val: 'Lideta, Addis Ababa',
+        fact2Title: 'Open Hours',
+        fact2Val: 'Mon–Sat, 9 AM – 6 PM',
+        fact3Title: 'Direct Line',
+        ctaBrowse: 'Browse Spare Parts',
+        ctaWhatsapp: 'WhatsApp',
+        heroCaption: 'Genuine & OEM parts for Toyota Hilux, Land Cruiser, Corolla, Vitz, HiAce & RAV4',
+        ownerNameTag: 'Hayatu Zeinu',
+        catalogKicker: 'In-Shop Spare Parts List',
+        catalogHeading: 'Available Toyota Spare Parts',
+        catalogSub: 'Filter by Toyota model or part category, add items to your list, or contact our Lideta shop directly by Call, WhatsApp, or Telegram.',
+        ownerAddLink: 'Manage Parts',
+        filterModelLabel: 'Toyota Model',
+        resetFilters: 'Reset Filters',
+        noResultsTitle: 'No matching parts in this filter',
+        noResultsDesc: 'Call our shop on 0911 140 939 to check our full shelf inventory, or send us your part details below.',
+        showAllParts: 'Show All Parts',
+        askShopBtn: 'Ask Our Shop',
+        aboutKicker: 'About Hayatu Toyota Spare Parts',
+        aboutHeading: 'A Dedicated Toyota Spare Parts Shop in Lideta, Addis Ababa',
+        aboutP1: 'Run by Hayatu Zeinu, our shop in Lideta serves individual Toyota drivers, garages, mechanics, and regional buyers across Ethiopia. Whether you need routine service filters and brake pads or major engine, suspension, and electrical replacements, we help you match the exact part number for your vehicle.',
+        aboutP2: 'We stock genuine Toyota parts alongside dependable OEM options sourced through trusted channels from the company, Dubai, China, and Japan. You can visit our shop in person Monday through Saturday, or reach us by phone, WhatsApp, or Telegram for quick confirmation.',
+        why1Title: 'Exact Part Matching',
+        why1Desc: 'Verify fitment by OEM number or vehicle model before you buy.',
+        why2Title: 'Walk-In & Regional Dispatch',
+        why2Desc: 'Pick up directly at our Lideta shop or arrange delivery across Ethiopia.',
+        why3Title: 'Genuine & Quality OEM Options',
+        why3Desc: 'Clear information on origin and quality for every part on our shelves.',
+        why4Title: 'Direct Owner Contact',
+        why4Desc: 'Speak directly with the shop on 0911 140 939 for honest pricing.',
+        inquiryTitle: 'Check Part Availability',
+        inquirySub: 'Looking for a specific Toyota part? Send us your car model and part name. If an item is temporarily not on our shop shelf, we can also check our suppliers and arrange to bring it for you upon request.',
+        vinModelLabel: 'Toyota Model *',
+        vinYearLabel: 'Year *',
+        vinNumberLabel: 'Chassis / VIN Number (Optional)',
+        vinPartLabel: 'Part Needed *',
+        sendViaWhatsapp: 'Ask on WhatsApp',
+        sendViaTelegram: 'Ask on Telegram',
+        contactKicker: 'Visit & Contact',
+        contactHeading: 'Find Our Shop in Lideta, Addis Ababa',
+        directPhoneLabel: 'Shop Contact',
+        addressLine: 'Lideta, Addis Ababa, Ethiopia',
+        hoursLabel: 'Opening Hours',
+        hoursMonSat: 'Monday – Saturday',
+        hoursSun: 'Sunday',
+        closedLabel: 'Closed',
+        socialTitle: 'Connect With Hayatu Toyota Spare Parts',
+        mapDesc: 'Lideta, Addis Ababa • Open Mon – Sat (9:00 AM – 6:00 PM)',
+        directionsBtn: 'Directions',
+        callShopBtn: 'Call Shop',
+        footerAdmin: 'Owner Panel',
+        cartDrawerTitle: 'Your Parts List',
+        subtotalLabel: 'Estimated Total',
+        checkoutWhatsapp: 'Order on WhatsApp',
+        checkoutTelegram: 'Order on Telegram',
+        checkoutCall: 'Call 0911 140 939',
+        adminModalTitle: 'Shop Owner Panel — Manage Spare Parts',
+        adminModalSub: 'Add, edit, or delete products with photos directly from your phone or computer.',
+        addToCart: 'Add to List',
+        inStock: 'In Stock',
+        onRequest: 'On Request',
+        showingParts: (n) => `Showing ${n} ${n === 1 ? 'part' : 'parts'}`,
+        cartEmptyTitle: 'Your list is empty',
+        cartEmptyDesc: 'Add Toyota spare parts from our catalog to send a quick inquiry or order via WhatsApp or Telegram.'
+      },
+      am: {
+        topLocation: 'ልደታ፣ አዲስ አበባ',
+        topHours: 'ሰኞ – ቅዳሜ፡ 9:00 AM – 6:00 PM (እሁድ ዝግ)',
+        brandSub: 'የቶዮታ መለዋወጫ ሱቅ • ልደታ',
+        navCatalog: 'መለዋወጫዎች',
+        navAbout: 'ስለ ሱቁ',
+        navContact: 'አድራሻ እና ስልክ',
+        searchPlaceholder: 'በዕቃ ስም፣ በOEM ቁጥር ወይም በሞዴል ይፈልጉ...',
+        adminBtn: 'ዕቃ ጨምር',
+        cartBtn: 'ዝርዝር',
+        heroKicker: 'የቶዮታ መለዋወጫ ሱቅ — ልደታ፣ አዲስ አበባ',
+        heroHeadline: 'ሀያቱ የቶዮታ መለዋወጫ ሱቅ',
+        heroSubheadline: 'ለማንኛውም አይነት የቶዮታ መለዋወጫ ልደታ የሚገኘውን ሱቃችንን ይጎብኙ ወይም በቀጥታ ያግኙን። ለሀይሉክስ፣ ላንድ ክሩዘር፣ ፕራዶ፣ ኮሮላ፣ ቪትዝ፣ ሀይኤስ እና ራቭ4 ዝግጁ ዕቃዎች አሉን።',
+        fact1Title: 'የሱቅ አድራሻ',
+        fact1Val: 'ልደታ፣ አዲስ አበባ',
+        fact2Title: 'የስራ ሰዓት',
+        fact2Val: 'ሰኞ–ቅዳሜ፣ 9 AM – 6 PM',
+        fact3Title: 'ቀጥታ ስልክ',
+        ctaBrowse: 'ዕቃዎችን ይመልከቱ',
+        ctaWhatsapp: 'ዋትስአፕ',
+        heroCaption: 'ለቶዮታ ሀይሉክስ፣ ላንድ ክሩዘር፣ ኮሮላ፣ ቪትዝ፣ ሀይኤስ እና ራቭ4 ኦሪጅናል እና OEM ዕቃዎች',
+        ownerNameTag: 'ሀያቱ ዘይኑ',
+        catalogKicker: 'በሱቅ ያሉ የመለዋወጫ ዕቃዎች',
+        catalogHeading: 'የቶዮታ መለዋወጫ ዕቃዎች ዝርዝር',
+        catalogSub: 'በቶዮታ ሞዴል ወይም በዕቃ አይነት አጣርተው ይምረጡ፤ ወይም ልደታ የሚገኘውን ሱቃችንን በስልክ፣ በዋትስአፕ እና በቴሌግራም በቀጥታ ያግኙ።',
+        ownerAddLink: 'ዕቃ አስተዳድር',
+        filterModelLabel: 'የቶዮታ ሞዴል',
+        resetFilters: 'ማጣሪያ አጥፋ',
+        noResultsTitle: 'በዚህ ምርጫ የተገኘ ዕቃ የለም',
+        noResultsDesc: 'ሙሉ የሱቃችንን ክምችት ለማረጋገጥ በ 0911 140 939 ይደውሉልን ወይም ከታች የዕቃውን መረጃ ይላኩልን።',
+        showAllParts: 'ሁሉንም ዕቃዎች አሳይ',
+        askShopBtn: 'ሱቁን ይጠይቁ',
+        aboutKicker: 'ስለ ሀያቱ የቶዮታ መለዋወጫ ሱቅ',
+        aboutHeading: 'በልደታ አዲስ አበባ የሚገኝ የቶዮታ መለዋወጫ ሱቅ',
+        aboutP1: 'በሀያቱ ዘይኑ የሚተዳደረው ሱቃችን ለግል የቶዮታ ባለቤቶች፣ ለጋራዦች፣ ለመካኒኮች እና ለክልል ገዢዎች አስተማማኝ መለዋወጫዎችን ያቀርባል። ከመደበኛ ፊልተር እና ፍሬን ሸራ ጀምሮ እስከ ሞተር፣ ሰስፔንሽን እና ኤሌክትሪክ ዕቃዎች ድረስ ለመኪናዎ ትክክለኛውን ዕቃ እንዲያገኙ እንረዳለን።',
+        aboutP2: 'በሱቃችን ውስጥ ኦሪጅናል የቶዮታ ዕቃዎችን እንዲሁም ከካምፓኒ፣ ከዱባይ፣ ከቻይና እና ከጃፓን የገቡ ጥራታቸው የተረጋገጠ OEM አማራጮችን እናቀርባለን። ከሰኞ እስከ ቅዳሜ በአካል መጥተው ወይም በስልክ፣ በዋትስአፕና በቴሌግራም መገናኘት ይችላሉ።',
+        why1Title: 'ትክክለኛ የOEM ማጣሪያ',
+        why1Desc: 'ከመግዛትዎ በፊት በOEM ቁጥር ወይም በሞዴል ትክክለኛነቱን እናረጋግጣለን።',
+        why2Title: 'በአካል እና ወደ ክልል መላኪያ',
+        why2Desc: 'ልደታ ሱቃችን ድረስ መጥተው መውሰድ ወይም ወደ ክልል እንዲላክ ማድረግ ይችላሉ።',
+        why3Title: 'ኦሪጅናል እና OEM አማራጮች',
+        why3Desc: 'የእያንዳንዱን ዕቃ ደረጃ እና ምንጭ በግልጽ በማሳወቅ እንሸጣለን።',
+        why4Title: 'ቀጥታ ከባለቤቱ ጋር',
+        why4Desc: 'ለግልጽ ዋጋ እና መረጃ በቀጥታ በ 0911 140 939 ያነጋግሩን።',
+        inquiryTitle: 'የዕቃ መገኘትን ይጠይቁ',
+        inquirySub: 'የሚፈልጉትን የቶዮታ ዕቃ ሞዴል እና ስም ይላኩልን። በወቅቱ ሱቅ ውስጥ ያልተገኘ ዕቃ ካለም ከአቅራቢዎቻችን አረጋግጠን እንዲመጣልዎ ማመቻቸት እንችላለን።',
+        vinModelLabel: 'የቶዮታ ሞዴል *',
+        vinYearLabel: 'ዓመተ ምህረት *',
+        vinNumberLabel: 'የሻንሲ / VIN ቁጥር (ካለ)',
+        vinPartLabel: 'የሚፈልጉት ዕቃ *',
+        sendViaWhatsapp: 'በዋትስአፕ ይጠይቁ',
+        sendViaTelegram: 'በቴሌግራም ይጠይቁ',
+        contactKicker: 'አድራሻ እና መገናኛ',
+        contactHeading: 'ልደታ አዲስ አበባ የሚገኘውን ሱቃችንን ያግኙ',
+        directPhoneLabel: 'የሱቅ ስልክ እና አድራሻ',
+        addressLine: 'ልደታ፣ አዲስ አበባ፣ ኢትዮጵያ',
+        hoursLabel: 'የስራ ሰዓት',
+        hoursMonSat: 'ሰኞ – ቅዳሜ',
+        hoursSun: 'እሁድ',
+        closedLabel: 'ዝግ',
+        socialTitle: 'በማህበራዊ ሚዲያ ይከታተሉን',
+        mapDesc: 'ልደታ፣ አዲስ አበባ • ሰኞ – ቅዳሜ (9:00 AM – 6:00 PM)',
+        directionsBtn: 'አቅጣጫ (Map)',
+        callShopBtn: 'ሱቁን ደውል',
+        footerAdmin: 'የባለቤት ገጽ',
+        cartDrawerTitle: 'የመረጧቸው ዕቃዎች',
+        subtotalLabel: 'ጠቅላላ ግምታዊ ዋጋ',
+        checkoutWhatsapp: 'በዋትስአፕ ይዘዙ',
+        checkoutTelegram: 'በቴሌግራም ይዘዙ',
+        checkoutCall: '0911 140 939 ይደውሉ',
+        adminModalTitle: 'የሱቅ ባለቤት ገጽ — ዕቃዎችን ያስተዳድሩ',
+        adminModalSub: 'ከስልክዎ ወይም ከኮምፒውተርዎ አዲስ ዕቃ ከፎቶ ጋር ይጨምሩ፣ ዋጋ ያስተካክሉ ወይም ያጥፉ።',
+        addToCart: 'ወደ ዝርዝር',
+        inStock: 'በሱቅ አለ',
+        onRequest: 'በጥያቄ',
+        showingParts: (n) => `${n} ዕቃዎች እየታዩ ነው`,
+        cartEmptyTitle: 'ዝርዝርዎ ባዶ ነው',
+        cartEmptyDesc: 'በዋትስአፕ ወይም በቴሌግራም ለመጠየቅና ለማዘዝ ከዝርዝሩ ዕቃዎችን ይምረጡ።'
+      },
+      ar: {
+        topLocation: 'ليديتا، أديس أبابا',
+        topHours: 'الإثنين – السبت: 9:00 صباحاً – 6:00 مساءً (الأحد مغلق)',
+        brandSub: 'محل قطع غيار تويوتا • ليديتا',
+        navCatalog: 'قطع الغيار',
+        navAbout: 'عن المحل',
+        navContact: 'الموقع والتواصل',
+        searchPlaceholder: 'ابحث باسم القطعة، رقم OEM، أو الموديل...',
+        adminBtn: 'إضافة قطعة',
+        cartBtn: 'القائمة',
+        heroKicker: 'محل قطع غيار تويوتا — ليديتا، أديس أبابا',
+        heroHeadline: 'حياتو لقطع غيار تويوتا',
+        heroSubheadline: 'لأي نوع من قطع غيار تويوتا، تفضل بزيارة محلنا في ليديتا أو تواصل معنا مباشرة. نوفر مخزوناً جاهزاً لسيارات هايلكس، لاندكروزر، برادو، كورولا، فيتز، هايس وراف 4.',
+        fact1Title: 'موقع المحل',
+        fact1Val: 'ليديتا، أديس أبابا',
+        fact2Title: 'ساعات العمل',
+        fact2Val: 'الإثنين–السبت، 9 ص – 6 م',
+        fact3Title: 'الاتصال المباشر',
+        ctaBrowse: 'تصفح قطع الغيار',
+        ctaWhatsapp: 'واتساب',
+        heroCaption: 'قطع أصلية و OEM لسيارات تويوتا هايلكس، لاندكروزر، كورولا، فيتز، هايس وراف 4',
+        ownerNameTag: 'حياتو زينو',
+        catalogKicker: 'قطع الغيار المتوفرة في المحل',
+        catalogHeading: 'قائمة قطع غيار تويوتا',
+        catalogSub: 'قم بالتصفية حسب موديل تويوتا أو القسم، وأضف القطع إلى قائمتك أو تواصل معنا مباشرة عبر الاتصال أو واتساب أو تيليجرام.',
+        ownerAddLink: 'إدارة القطع',
+        filterModelLabel: 'موديل تويوتا',
+        resetFilters: 'إعادة التصفية',
+        noResultsTitle: 'لا توجد قطع مطابقة لهذا البحث',
+        noResultsDesc: 'اتصل بمحلنا على 0911140939 للتحقق من كامل المخزون، أو أرسل لنا تفاصيل القطعة أدناه.',
+        showAllParts: 'عرض جميع القطع',
+        askShopBtn: 'اسأل المحل',
+        aboutKicker: 'عن حياتو لقطع غيار تويوتا',
+        aboutHeading: 'محل متخصص في قطع غيار تويوتا في ليديتا، أديس أبابا',
+        aboutP1: 'بإدارة حياتو زينو، يخدم محلنا في ليديتا ملاك سيارات تويوتا والورش والميكانيكيين والتجار من مختلف المناطق في إثيوبيا. من فلاتر الصيانة وفحمات الفرامل إلى قطع المحرك والتعليق والكهرباء، نساعدك في الحصول على القطعة المطابقة تماماً لسيارتك.',
+        aboutP2: 'نوفر في المحل قطع تويوتا الأصلية إلى جانب خيارات OEM الموثوقة من الشركة ومن دبي والصين واليابان. يمكنك زيارة محلنا من الإثنين إلى السبت أو التواصل معنا بالهاتف أو واتساب أو تيليجرام.',
+        why1Title: 'مطابقة دقيقة للقطع',
+        why1Desc: 'التحقق من الملاءمة عبر رقم القطعة (OEM) أو موديل السيارة قبل الشراء.',
+        why2Title: 'استلام من المحل وشحن للمناطق',
+        why2Desc: 'استلم مباشرة من محلنا في ليديتا أو رتب التوصيل إلى مدن إثيوبيا.',
+        why3Title: 'خيارات أصلية و OEM موثوقة',
+        why3Desc: 'شفافية كاملة في المصدر والجودة لكل قطعة متوفرة لدينا.',
+        why4Title: 'تواصل مباشر مع المحل',
+        why4Desc: 'تحدث معنا مباشرة على 0911140939 للحصول على أسعار واضحة.',
+        inquiryTitle: 'استفسر عن توفر قطعة',
+        inquirySub: 'هل تبحث عن قطعة تويوتا محددة؟ أرسل لنا موديل السيارة واسم القطعة. وفي حال عدم توفر قطعة معينة مؤقتاً في المحل، يمكننا أيضاً التنسيق لتوفيرها لك حسب الطلب.',
+        vinModelLabel: 'موديل تويوتا *',
+        vinYearLabel: 'سنة الصنع *',
+        vinNumberLabel: 'رقم الشاصي / VIN (اختياري)',
+        vinPartLabel: 'القطعة المطلوبة *',
+        sendViaWhatsapp: 'اسأل عبر واتساب',
+        sendViaTelegram: 'اسأل عبر تيليجرام',
+        contactKicker: 'الموقع والتواصل',
+        contactHeading: 'زوروا محلنا في ليديتا، أديس أبابا',
+        directPhoneLabel: 'بيانات التواصل',
+        addressLine: 'ليديتا، أديس أبابا، إثيوبيا',
+        hoursLabel: 'ساعات العمل',
+        hoursMonSat: 'الإثنين – السبت',
+        hoursSun: 'الأحد',
+        closedLabel: 'مغلق',
+        socialTitle: 'تواصل مع حياتو لقطع غيار تويوتا',
+        mapDesc: 'ليديتا، أديس أبابا • الإثنين – السبت (9:00 ص – 6:00 م)',
+        directionsBtn: 'الاتجاهات',
+        callShopBtn: 'اتصل بالمحل',
+        footerAdmin: 'لوحة المالك',
+        cartDrawerTitle: 'قائمة القطع المختارة',
+        subtotalLabel: 'الإجمالي التقديري',
+        checkoutWhatsapp: 'الطلب عبر واتساب',
+        checkoutTelegram: 'الطلب عبر تيليجرام',
+        checkoutCall: 'اتصل على 0911140939',
+        adminModalTitle: 'لوحة صاحب المحل — إدارة قطع الغيار',
+        adminModalSub: 'أضف أو عدّل أو احذف المنتجات مع الصور مباشرة من هاتفك أو جهازك.',
+        addToCart: 'أضف للقائمة',
+        inStock: 'متوفر بالمحل',
+        onRequest: 'حسب الطلب',
+        showingParts: (n) => `عرض ${n} قطعة`,
+        cartEmptyTitle: 'قائمتك فارغة',
+        cartEmptyDesc: 'أضف قطع غيار تويوتا من القائمة لإرسال استفسار أو طلب سريع عبر واتساب أو تيليجرام.'
+      }
+    };
+
+    let products = [];
+    let cart = [];
+    let currentLang = 'en';
+    let selectedModel = 'All Models';
+    let selectedCategory = 'All Categories';
+    let searchQuery = '';
+    let pendingUploadedImageData = '';
+    let pendingDeleteId = null;
+    let pendingResetConfirm = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      loadStateFromStorage();
+      setupSearchListeners();
+      renderFilters();
+      renderProducts();
+      renderCart();
+      applyTranslations();
+    });
+
+    function loadStateFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PRODUCTS_KEY);
+        products = saved ? JSON.parse(saved) : [...DEFAULT_PRODUCTS];
+        if (!Array.isArray(products) || products.length === 0) products = [...DEFAULT_PRODUCTS];
+      } catch (e) {
+        products = [...DEFAULT_PRODUCTS];
+      }
+      try {
+        const savedCart = localStorage.getItem(STORAGE_CART_KEY);
+        cart = savedCart ? JSON.parse(savedCart) : [];
+        if (!Array.isArray(cart)) cart = [];
+      } catch (e) {
+        cart = [];
+      }
+    }
+
+    function saveProductsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(products));
+        return true;
+      } catch (e) {
+        showToast('Storage full. Please use a smaller image or link.', 'error');
+        return false;
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      ['en', 'am', 'ar'].forEach((code) => {
+        const btn = document.getElementById(`langBtn-${code}`);
+        if (code === lang) {
+          btn.className = 'px-2 py-1.5 rounded-md transition-colors bg-charcoal text-white';
+        } else {
+          btn.className = 'px-2 py-1.5 rounded-md transition-colors text-gray-700 hover:text-charcoal';
+        }
+      });
+
+      applyTranslations();
+      renderProducts();
+      renderCart();
+    }
+
+    function applyTranslations() {
+      const dict = TRANSLATIONS[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] && typeof dict[key] === 'string') {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+    }
+
+    function formatETB(amount) {
+      return Number(amount || 0).toLocaleString('en-US') + ' ETB';
+    }
+
+    function setupSearchListeners() {
+      const desktopInput = document.getElementById('desktopSearchInput');
+      const mobileInput = document.getElementById('mobileSearchInput');
+      const sync = (val) => {
+        searchQuery = val.trim().toLowerCase();
+        desktopInput.value = val;
+        mobileInput.value = val;
+        document.getElementById('clearDesktopSearch').classList.toggle('hidden', !val);
+        document.getElementById('clearMobileSearch').classList.toggle('hidden', !val);
+        renderProducts();
+      };
+      desktopInput.addEventListener('input', (e) => sync(e.target.value));
+      mobileInput.addEventListener('input', (e) => sync(e.target.value));
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('desktopSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('clearDesktopSearch').classList.add('hidden');
+      document.getElementById('clearMobileSearch').classList.add('hidden');
+      renderProducts();
+    }
+
+    function renderFilters() {
+      document.getElementById('modelFilterContainer').innerHTML = TOYOTA_MODELS.map((model) => {
+        const active = selectedModel === model;
+        return `<button onclick="selectModel('${model}')" class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+          active ? 'bg-charcoal text-white border-charcoal' : 'bg-surface text-gray-700 border-gray-300 hover:border-charcoal'
+        }">${model}</button>`;
+      }).join('');
+
+      document.getElementById('categoryFilterContainer').innerHTML = PART_CATEGORIES.map((cat) => {
+        const active = selectedCategory === cat;
+        return `<button onclick="selectCategory('${cat}')" class="shrink-0 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+          active ? 'bg-toyotaRed text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+        }">${cat}</button>`;
+      }).join('');
+
+      const hasFilters = selectedModel !== 'All Models' || selectedCategory !== 'All Categories' || searchQuery !== '';
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilters);
+    }
+
+    function selectModel(model) {
+      selectedModel = model;
+      renderFilters();
+      renderProducts();
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      selectedModel = 'All Models';
+      selectedCategory = 'All Categories';
+      clearSearch();
+      renderFilters();
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      return products.filter((p) => {
+        let modelMatch = selectedModel === 'All Models';
+        if (!modelMatch) {
+          const tokens = selectedModel.toLowerCase().split('/').map((s) => s.trim());
+          const pm = (p.model || '').toLowerCase();
+          const pn = (p.name || '').toLowerCase();
+          modelMatch = tokens.some((t) => pm.includes(t) || pn.includes(t));
+        }
+        const catMatch = selectedCategory === 'All Categories' || p.category === selectedCategory;
+        const qMatch =
+          !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.oem.toLowerCase().includes(searchQuery) ||
+          p.model.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery) ||
+          p.origin.toLowerCase().includes(searchQuery);
+        return modelMatch && catMatch && qMatch;
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const dict = TRANSLATIONS[currentLang];
+      const filtered = getFilteredProducts();
+
+      document.getElementById('productCountDisplay').textContent = dict.showingParts(filtered.length);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((p) => {
+        const isInStock = p.stock === 'In Stock';
+        const stockText = isInStock ? dict.inStock : dict.onRequest;
+        const stockStyle = isInStock
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-gray-100 text-gray-700 border-gray-300';
+
+        const waMsg = encodeURIComponent(
+          `Hello Hayatu Toyota Spare Parts,\nI would like to inquire about:\n• Part: ${p.name}\n• OEM: ${p.oem}\n• Model: ${p.model}\n• Price: ${formatETB(p.price)}`
+        );
+
+        return `
+          <article class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-gray-400 transition-colors flex flex-col">
+            <div class="relative aspect-[4/3] bg-gray-100 border-b border-gray-200 overflow-hidden">
+              ${
+                p.image
+                  ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                     <div class="hidden w-full h-full flex items-center justify-center text-gray-400 bg-surface"><i class="fa-solid fa-gears text-3xl"></i></div>`
+                  : `<div class="w-full h-full flex items-center justify-center text-gray-400 bg-surface"><i class="fa-solid fa-gears text-3xl"></i></div>`
+              }
+              <span class="absolute top-2.5 start-2.5 px-2 py-0.5 rounded bg-charcoal/90 text-white text-[11px] font-semibold">
+                ${escapeHtml(p.origin)}
+              </span>
+              <span class="absolute top-2.5 end-2.5 px-2 py-0.5 rounded text-[11px] font-semibold border ${stockStyle}">
+                ${stockText}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3.5">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-gray-500 mb-1">
+                  <span class="truncate">${escapeHtml(p.model)}</span>
+                  <span class="shrink-0">${escapeHtml(p.category)}</span>
+                </div>
+                <h3 class="font-bold text-charcoal text-sm sm:text-[15px] leading-snug line-clamp-2">
+                  ${escapeHtml(p.name)}
+                </h3>
+                <div class="mt-2 inline-flex items-center gap-1.5 bg-surface border border-gray-200 rounded px-2 py-0.5 text-xs" dir="ltr">
+                  <span class="text-gray-500">OEM:</span>
+                  <span class="font-mono font-semibold text-charcoal">${escapeHtml(p.oem)}</span>
+                  <button onclick="copyTextToClipboard('${escapeHtml(p.oem)}', 'OEM copied')" class="text-gray-400 hover:text-charcoal ms-0.5" title="Copy OEM">
+                    <i class="fa-regular fa-copy text-[11px]"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-gray-100 space-y-2.5">
+                <div class="text-lg font-extrabold text-charcoal" dir="ltr">${formatETB(p.price)}</div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="addToCart('${p.id}')" class="flex-1 py-2 px-2.5 rounded-lg bg-charcoal hover:bg-toyotaRed text-white font-semibold text-xs transition-colors inline-flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>${dict.addToCart}</span>
+                  </button>
+                  <a href="tel:+${SHOP_PHONE_INTL}" title="Call 0911 140 939" class="w-9 h-9 rounded-lg bg-surface hover:bg-gray-200 text-charcoal border border-gray-300 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-phone text-xs"></i>
+                  </a>
+                  <a href="https://wa.me/${SHOP_PHONE_INTL}?text=${waMsg}" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-9 h-9 rounded-lg bg-green-50 hover:bg-whatsapp text-whatsapp hover:text-white border border-green-200 flex items-center justify-center shrink-0 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                  </a>
+                  <button onclick="orderSingleViaTelegram('${p.id}')" title="Telegram" class="w-9 h-9 rounded-lg bg-sky-50 hover:bg-telegram text-telegram hover:text-white border border-sky-200 flex items-center justify-center shrink-0 transition-colors">
+                    <i class="fa-brands fa-telegram text-sm"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToCart(productId) {
+      const p = products.find((x) => x.id === productId);
+      if (!p) return;
+      const existing = cart.find((i) => i.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, qty: 1 });
+      saveCartToStorage();
+      renderCart();
+      showToast(`Added "${p.name}"`, 'success');
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex((i) => i.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCartToStorage();
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      saveCartToStorage();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartCountBadge');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const footer = document.getElementById('cartFooter');
+      const dict = TRANSLATIONS[currentLang];
+
+      cart = cart.filter((item) => products.some((p) => p.id === item.id));
+      badge.textContent = cart.reduce((s, i) => s + i.qty, 0);
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <i class="fa-solid fa-cart-shopping text-3xl text-gray-300 mb-3"></i>
+            <h4 class="font-bold text-charcoal text-sm">${dict.cartEmptyTitle}</h4>
+            <p class="text-xs text-gray-500 mt-1 max-w-xs">${dict.cartEmptyDesc}</p>
+          </div>`;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let subtotal = 0;
+
+      container.innerHTML = cart.map((item) => {
+        const p = products.find((x) => x.id === item.id);
+        const line = p.price * item.qty;
+        subtotal += line;
+        return `
+          <div class="bg-white rounded-lg p-3 border border-gray-200 flex gap-3">
+            <img src="${escapeHtml(p.image)}" alt="" class="w-14 h-14 rounded-md object-cover bg-surface border border-gray-200 shrink-0" onerror="this.style.visibility='hidden'" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-xs font-bold text-charcoal leading-tight line-clamp-2">${escapeHtml(p.name)}</h4>
+                <button onclick="removeFromCart('${p.id}')" class="text-gray-400 hover:text-toyotaRed"><i class="fa-solid fa-trash-can text-xs"></i></button>
+              </div>
+              <div class="text-[11px] font-mono text-gray-500 mt-0.5" dir="ltr">${escapeHtml(p.oem)}</div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center rounded border border-gray-300 bg-surface">
+                  <button onclick="updateCartQty('${p.id}', -1)" class="w-6 h-6 text-xs font-bold hover:bg-gray-200">-</button>
+                  <span class="px-2 text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateCartQty('${p.id}', 1)" class="w-6 h-6 text-xs font-bold hover:bg-gray-200">+</button>
+                </div>
+                <span class="text-xs font-extrabold text-charcoal" dir="ltr">${formatETB(line)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      subtotalEl.textContent = formatETB(subtotal);
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function buildCartOrderSummaryText() {
+      let total = 0;
+      const lines = cart.map((item, i) => {
+        const p = products.find((x) => x.id === item.id);
+        const line = p.price * item.qty;
+        total += line;
+        return `${i + 1}. ${p.name} (OEM: ${p.oem}) x${item.qty} — ${formatETB(line)}`;
+      });
+      return `Hello Hayatu Toyota Spare Parts (Lideta),\nI would like to order:\n\n${lines.join('\n')}\n\nEstimated Total: ${formatETB(total)}`;
+    }
+
+    function checkoutViaWhatsApp() {
+      if (!cart.length) return;
+      window.open(`https://wa.me/${SHOP_PHONE_INTL}?text=${encodeURIComponent(buildCartOrderSummaryText())}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function checkoutViaTelegram() {
+      if (!cart.length) return;
+      copyTextToClipboard(buildCartOrderSummaryText(), 'Order copied! Paste & send in Telegram.');
+      setTimeout(() => window.open(`https://t.me/+${SHOP_PHONE_INTL}`, '_blank', 'noopener,noreferrer'), 450);
+    }
+
+    function orderSingleViaTelegram(productId) {
+      const p = products.find((x) => x.id === productId);
+      if (!p) return;
+      const msg = `Hello Hayatu Toyota Spare Parts,\nI want to inquire about:\n• Part: ${p.name}\n• OEM: ${p.oem}\n• Model: ${p.model}\n• Price: ${formatETB(p.price)}`;
+      copyTextToClipboard(msg, 'Part details copied! Opening Telegram...');
+      setTimeout(() => window.open(`https://t.me/+${SHOP_PHONE_INTL}`, '_blank', 'noopener,noreferrer'), 450);
+    }
+
+    function submitVinRequest(channel) {
+      const model = document.getElementById('vinModel').value.trim();
+      const year = document.getElementById('vinYear').value.trim();
+      const chassis = document.getElementById('vinChassis').value.trim();
+      const desc = document.getElementById('vinPartDesc').value.trim();
+      const err = document.getElementById('vinErrorMsg');
+
+      if (!model || !year || !desc) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      const msg = `Hello Hayatu Toyota Spare Parts,\nPart Availability Inquiry:\n• Model: ${model}\n• Year: ${year}\n• Chassis/VIN: ${chassis || 'Not provided'}\n• Part Needed: ${desc}`;
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/${SHOP_PHONE_INTL}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      } else {
+        copyTextToClipboard(msg, 'Inquiry copied! Paste & send in Telegram.');
+        setTimeout(() => window.open(`https://t.me/+${SHOP_PHONE_INTL}`, '_blank', 'noopener,noreferrer'), 450);
+      }
+    }
+
+    // Owner Admin Functions
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      pendingDeleteId = null;
+      pendingResetConfirm = false;
+      updateResetBtnUI();
+      renderAdminProductList();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      resetAdminForm();
+    }
+
+    function handleImageFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            const maxDim = 560;
+            let { width, height } = img;
+            if (width > height && width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            pendingUploadedImageData = canvas.toDataURL('image/jpeg', 0.78);
+            showAdminImagePreview(pendingUploadedImageData);
+            document.getElementById('prodImageUrl').value = '';
+          } catch {
+            pendingUploadedImageData = e.target.result;
+            showAdminImagePreview(pendingUploadedImageData);
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showAdminImagePreview(src) {
+      const wrap = document.getElementById('adminImagePreviewWrap');
+      const img = document.getElementById('adminImagePreview');
+      const clearBtn = document.getElementById('clearUploadedImageBtn');
+      if (src) {
+        img.src = src;
+        wrap.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function clearAdminImage() {
+      pendingUploadedImageData = '';
+      document.getElementById('prodImageFile').value = '';
+      document.getElementById('prodImageUrl').value = '';
+      showAdminImagePreview('');
+    }
+
+    function handleAdminFormSubmit(event) {
+      event.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const oem = document.getElementById('prodOem').value.trim().toUpperCase();
+      const price = parseInt(document.getElementById('prodPrice').value, 10);
+      const model = document.getElementById('prodModel').value;
+      const category = document.getElementById('prodCategory').value;
+      const origin = document.getElementById('prodOrigin').value;
+      const stock = document.getElementById('prodStock').value;
+      const urlInput = document.getElementById('prodImageUrl').value.trim();
+
+      if (!name || !oem || isNaN(price) || price <= 0) {
+        showToast('Please enter valid part details.', 'error');
+        return;
+      }
+
+      const finalImage = pendingUploadedImageData || urlInput || '';
+      if (editId) {
+        const idx = products.findIndex((p) => p.id === editId);
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], name, oem, price, model, category, origin, stock, image: finalImage };
+          if (saveProductsToStorage()) showToast(`Updated "${name}"`, 'success');
+        }
+      } else {
+        products.unshift({ id: 'prod-' + Date.now(), name, oem, price, model, category, origin, stock, image: finalImage });
+        if (saveProductsToStorage()) showToast(`Added "${name}" to shop`, 'success');
+      }
+
+      resetAdminForm();
+      renderAdminProductList();
+      renderProducts();
+      renderCart();
+    }
+
+    function editProduct(id) {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodOem').value = p.oem;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodModel').value = p.model;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodOrigin').value = p.origin;
+      document.getElementById('prodStock').value = p.stock;
+
+      if (p.image && p.image.startsWith('data:')) {
+        pendingUploadedImageData = p.image;
+        document.getElementById('prodImageUrl').value = '';
+        showAdminImagePreview(p.image);
+      } else {
+        pendingUploadedImageData = '';
+        document.getElementById('prodImageUrl').value = p.image || '';
+        showAdminImagePreview(p.image || '');
+      }
+
+      document.getElementById('adminFormTitle').textContent = 'Edit Spare Part';
+      document.getElementById('adminSubmitBtn').textContent = 'Update Part';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+    }
+
+    function resetAdminForm() {
+      document.getElementById('adminProductForm').reset();
+      document.getElementById('editProductId').value = '';
+      clearAdminImage();
+      document.getElementById('adminFormTitle').textContent = 'Add New Spare Part';
+      document.getElementById('adminSubmitBtn').textContent = 'Save Part to Shop';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function handleDeleteProduct(id) {
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        renderAdminProductList();
+        return;
+      }
+      products = products.filter((p) => p.id !== id);
+      pendingDeleteId = null;
+      saveProductsToStorage();
+      renderAdminProductList();
+      renderProducts();
+      renderCart();
+      showToast('Part removed', 'info');
+    }
+
+    function handleResetDemoData() {
+      if (!pendingResetConfirm) {
+        pendingResetConfirm = true;
+        updateResetBtnUI();
+        setTimeout(() => {
+          pendingResetConfirm = false;
+          updateResetBtnUI();
+        }, 4000);
+        return;
+      }
+      products = [...DEFAULT_PRODUCTS];
+      pendingResetConfirm = false;
+      saveProductsToStorage();
+      resetAdminForm();
+      updateResetBtnUI();
+      renderAdminProductList();
+      renderProducts();
+      renderCart();
+      showToast('Restored 15 sample Toyota parts', 'success');
+    }
+
+    function updateResetBtnUI() {
+      const btn = document.getElementById('resetDemoDataBtn');
+      if (!btn) return;
+      btn.textContent = pendingResetConfirm ? 'Click Again to Confirm Reset' : 'Reset Sample Parts';
+      btn.className = pendingResetConfirm
+        ? 'px-3 py-1.5 rounded-md bg-toyotaRed text-white text-xs font-semibold'
+        : 'px-3 py-1.5 rounded-md bg-surface hover:bg-gray-200 text-xs font-semibold text-gray-700 border border-gray-300';
+    }
+
+    function renderAdminProductList() {
+      const list = document.getElementById('adminProductList');
+      document.getElementById('adminTotalCount').textContent = products.length;
+      list.innerHTML = products.map((p) => {
+        const confirming = pendingDeleteId === p.id;
+        return `
+          <div class="p-2.5 rounded-lg bg-white border border-gray-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${escapeHtml(p.image)}" alt="" class="w-10 h-10 rounded object-cover bg-surface border border-gray-200 shrink-0" onerror="this.style.visibility='hidden'" />
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-charcoal truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-gray-500 flex flex-wrap gap-x-2" dir="ltr">
+                  <span class="font-mono">${escapeHtml(p.oem)}</span>
+                  <span>•</span>
+                  <span class="font-semibold text-toyotaRed">${formatETB(p.price)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editProduct('${p.id}')" class="px-2.5 py-1.5 rounded bg-surface hover:bg-charcoal hover:text-white text-charcoal text-xs font-semibold border border-gray-200">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" onclick="handleDeleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded text-xs font-semibold ${confirming ? 'bg-toyotaRed text-white' : 'bg-red-50 hover:bg-toyotaRed hover:text-white text-toyotaRed'}">
+                ${confirming ? 'Confirm?' : '<i class="fa-solid fa-trash-can"></i>'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function copyTextToClipboard(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || 'Copied!', 'success');
+      } catch {
+        showToast('Could not copy automatically.', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const border = type === 'error' ? 'border-toyotaRed' : type === 'info' ? 'border-telegram' : 'border-whatsapp';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-lg bg-charcoal text-white text-xs sm:text-sm font-medium shadow-lg border-s-4 ${border} transition-opacity duration-300`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
